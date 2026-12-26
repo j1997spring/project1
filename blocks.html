@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꽃잎 블록</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;font-family:"Gowun Batang",serif;text-align:center;color:#161214;background:linear-gradient(120deg,#cdf0bb,#ffb3d1 40%,#ffcfe2 65%,#bccaff)}
+a{display:block;padding:14px;color:inherit;border-bottom:1px solid}
+h1{margin:12px 0 4px}
+canvas{display:block;margin:10px auto;height:min(56vh,448px);border:1px solid;border-radius:12px;background:#fff9}
+button{font:inherit;min-width:54px;padding:8px 14px;margin:3px;border:1px solid #161214;border-radius:30px;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<a href="portfolio.html#game">← 포트폴리오로 돌아가기</a>
+<h1>꽃잎 블록</h1>
+<div id="info" role="status"></div>
+<canvas id="c" width="256" height="448" aria-label="게임 판"></canvas>
+<div>
+  <button data-k="ArrowLeft" aria-label="왼쪽">◀</button>
+  <button data-k="ArrowUp">회전</button>
+  <button data-k="ArrowRight" aria-label="오른쪽">▶</button>
+  <button data-k="ArrowDown">내리기</button>
+  <button id="go">시작</button>
+</div>
+<p>가로 한 줄을 채우면 사라져요. 방향키로도 조작할 수 있어요.</p>
+<script>
+const W=8,H=14,S=32,ctx=document.getElementById('c').getContext('2d'),info=document.getElementById('info');
+const SHAPES=[['1'],['11'],['111'],['10','11'],['010','111','010'],['101','111']];
+const COLORS=['#f2b632','#5fbf8f','#8c84f0','#ff6fa5','#e8584f','#4aa8d8'];
+let grid,piece,score,rows,timer,running=false;
+const empty=()=>Array(W).fill(null);
+function hit(m,x,y){
+  return m.some((r,j)=>r.some((v,i)=>v&&(x+i<0||x+i>=W||y+j>=H||grid[y+j][x+i])));
+}
+function spawn(){
+  const n=Math.random()*SHAPES.length|0, m=SHAPES[n].map(r=>[...r].map(Number));
+  piece={m,x:(W-m[0].length)>>1,y:0,c:COLORS[n]};
+  if(hit(m,piece.x,0)){running=false;clearTimeout(timer);info.textContent=`게임 끝! 점수 ${score}`;}
+}
+function draw(){
+  ctx.clearRect(0,0,W*S,H*S);
+  const dot=(x,y,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x*S+16,y*S+16,14,0,7);ctx.fill();};
+  grid.forEach((r,y)=>r.forEach((c,x)=>c&&dot(x,y,c)));
+  if(piece) piece.m.forEach((r,j)=>r.forEach((v,i)=>v&&dot(piece.x+i,piece.y+j,piece.c)));
+}
+function status(){info.textContent=`점수 ${score} · 지운 줄 ${rows}`;}
+function down(){
+  if(!hit(piece.m,piece.x,piece.y+1)){piece.y++;return;}
+  piece.m.forEach((r,j)=>r.forEach((v,i)=>{if(v)grid[piece.y+j][piece.x+i]=piece.c;}));
+  const left=grid.filter(r=>r.some(c=>!c)), n=H-left.length;
+  grid=[...Array.from({length:n},empty),...left];
+  rows+=n;score+=n*n*100+10;status();spawn();
+}
+function act(k){
+  if(!running)return;
+  if(k==='ArrowLeft'&&!hit(piece.m,piece.x-1,piece.y))piece.x--;
+  if(k==='ArrowRight'&&!hit(piece.m,piece.x+1,piece.y))piece.x++;
+  if(k==='ArrowDown')down();
+  if(k==='ArrowUp'){
+    const m=piece.m[0].map((_,i)=>piece.m.map(r=>r[i]).reverse());
+    const dx=[0,-1,1,-2].find(d=>!hit(m,piece.x+d,piece.y));
+    if(dx!==undefined){piece.m=m;piece.x+=dx;}
+  }
+  draw();
+}
+function tick(){
+  if(!running)return;
+  down();draw();
+  if(running)timer=setTimeout(tick,Math.max(150,700-Math.floor(rows/5)*70));
+}
+function start(){
+  clearTimeout(timer);
+  grid=Array.from({length:H},empty);score=rows=0;running=true;
+  status();spawn();draw();timer=setTimeout(tick,700);
+  document.getElementById('go').textContent='다시 시작';
+}
+document.getElementById('go').onclick=start;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act(b.dataset.k));
+addEventListener('keydown',e=>{if(running&&e.key.startsWith('Arrow')){e.preventDefault();act(e.key);}});
+grid=Array.from({length:H},empty);info.textContent='시작 버튼을 눌러 주세요.';
+</script>
+</body>
+</html>
