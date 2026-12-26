@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 작은 작업실</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161214;--pink:#f6c3d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font-family:"Gowun Batang",serif;color:var(--ink);line-height:1.8;background:radial-gradient(circle at 50% 15%,#ff9fc6 0,transparent 45%),radial-gradient(circle at 0 70%,#c4efb4 0,transparent 45%),radial-gradient(circle at 100% 85%,#b9b4ff 0,transparent 50%),linear-gradient(105deg,#d5f2c6,#ffc1da 30%,#ffd3e4 62%,#c9d3ff) fixed}
+nav{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px 6vw;border-bottom:1px solid var(--ink);background:rgba(255,205,224,.92)}
+a{color:inherit;text-decoration:none}
+nav div{display:flex;gap:24px}
+a:hover{text-decoration:underline}
+header{min-height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:center;padding:40px 6vw;position:relative}
+h1{font-size:clamp(2.8rem,9vw,6.5rem);line-height:1.1;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:24px}
+.orbit{align-self:flex-end;width:170px;height:170px;border:1px solid var(--ink);border-radius:50%;margin:30px 20px;position:relative}
+.orbit::before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:9px solid var(--ink);box-sizing:content-box;top:-8px;left:70px}
+.orbit::after{content:"•••";position:absolute;left:-46px;top:50%;translate:0 -50%;font-size:3rem;letter-spacing:8px}
+.info{display:flex;flex-wrap:wrap;gap:8px 32px;border-block:1px solid var(--ink);padding:12px 0;font-size:.9rem}
+section{padding:72px 6vw;border-top:1px solid var(--ink)}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:400;margin-bottom:28px}
+.about{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.about svg{width:180px;height:180px}
+.about p{flex:1;min-width:240px}
+article{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;border-bottom:1px solid var(--ink);padding:18px 0}
+article b{font-size:2rem}
+article h3{min-width:160px}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,80px));gap:10px;margin:16px 0}
+button{font:inherit;border:1px solid var(--ink);border-radius:40px;padding:10px 28px;background:var(--ink);color:#fff;cursor:pointer}
+#board button{aspect-ratio:1;padding:0;border-radius:50%;font-size:2rem;background:var(--pink)}
+#board button.open{background:#fff}
+form{max-width:520px}
+label{display:block;margin-bottom:16px}
+input,textarea{display:block;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+footer{border-top:1px solid var(--ink);padding:24px 6vw}
+header{justify-content:flex-start;padding-top:20px}
+.top{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:24px}
+header h1{font-size:clamp(3rem,min(11vw,14vh),8rem);line-height:1.05}
+.orbit{margin:auto 3vw auto auto;width:200px;height:200px;flex:none}
+.orbit::before{left:85px}
+header .info{justify-content:flex-start;margin-top:24px}
+@media(max-width:600px){.orbit{width:130px;height:130px;margin-top:40px;margin-bottom:24px}.orbit::before{left:50px}.orbit::after{font-size:2rem;left:-30px}}
+header{background-color:#ffc4db;background-image:radial-gradient(circle at 50% 20%,#ff8fbd 0,transparent 50%),radial-gradient(circle at 0 75%,#b5eca0 0,transparent 50%),radial-gradient(circle at 100% 85%,#a9a4ff 0,transparent 55%),linear-gradient(105deg,#cdf0bb,#ffb3d1 32%,#ffcfe2 62%,#bccaff)}
+@media(max-height:760px){.orbit{width:130px;height:130px}.orbit::before{left:50px}.orbit::after{font-size:2rem;left:-30px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#top">MY STUDIO</a>
+  <div><a href="#about">About</a><a href="#projects">Projects</a><a href="#game">Game</a><a href="#contact">Contact</a></div>
+</nav>
+<header id="top">
+  <div class="top"><span>2026</span><span>MY NAME</span></div>
+  <h1>My Little<br>Portfolio</h1>
+  <p style="margin:0;text-align:left">디자인과 기록을 좋아하는 나의 작은 포트폴리오입니다.</p>
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="info"><span>Contact. 010-0000-0000</span><span>E-mail. hello@example.com</span><span>Instagram. @my_studio</span></div>
+</header>
+<section id="about">
+  <h2>About</h2>
+  <div class="about"><svg viewBox="0 0 200 200" role="img" aria-label="웃고 있는 여성 일러스트">
+    <circle cx="100" cy="100" r="96" fill="#fdeef3"/>
+    <path d="M48 165C36 120 42 38 100 36s64 84 52 129Z" fill="#5a3328"/>
+    <path d="M50 184q8-36 50-36t50 36q-50 24-100 0Z" fill="#fff"/>
+    <rect x="88" y="125" width="24" height="30" rx="10" fill="#efb894"/>
+    <ellipse cx="100" cy="96" rx="39" ry="45" fill="#f7c9a7"/>
+    <path d="M60 92Q56 48 100 46q46 2 41 50-27-6-42-30-12 22-39 26Z" fill="#5a3328"/>
+    <path d="M76 98q7-8 14 0M110 98q7-8 14 0" stroke="#4a2b3b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M86 116q14 18 28 0Z" fill="#c9436f"/>
+    <circle cx="73" cy="111" r="7" fill="#f49ab5"/><circle cx="127" cy="111" r="7" fill="#f49ab5"/>
+  </svg><p>안녕하세요! 좋아하는 것들을 만들고 차곡차곡 모아두는 공간입니다. 작은 아이디어를 예쁜 화면으로 옮기는 일을 즐깁니다.</p></div>
+</section>
+<section id="projects">
+  <h2>Projects</h2><div class="list">
+    <article><b>01</b><h3>일러스트 모음</h3><p>일상을 담은 그림 기록</p></article>
+    <article><b>02</b><h3>웹 디자인</h3><p>직접 만든 페이지 시안</p></article>
+    <article><b>03</b><h3>사진 일기</h3><p>산책하며 찍은 순간들</p></article>
+  </div>
+</section>
+<section id="game">
+  <h2>Game</h2><p id="status" role="status"></p>
+  <div id="board"></div>
+  <button id="restart" type="button">다시 시작</button>
+</section>
+<section id="contact">
+  <h2>Contact</h2><form id="f">
+    <label>이름<input required></label>
+    <label>이메일<input type="email" required></label>
+    <label>메시지<textarea rows="5" required></textarea></label>
+    <button>보내기</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+<footer>© 2026 나의 작은 작업실</footer>
+<script>
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('msg').textContent = '입력을 확인했습니다. (데모라서 실제로 전송되지는 않습니다)';
+  e.target.reset();
+});
+const board = document.getElementById('board'), status = document.getElementById('status');
+let first, lock, tries, found, timer;
+function start(){
+  clearTimeout(timer);
+  first = null; lock = false; tries = found = 0;
+  const cards = ['🍎','🍋','🍇','🍒','🥝','🍑','🍉','🍓'].flatMap(c => [c,c]);
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  board.innerHTML = '';
+  status.textContent = '같은 그림 두 장을 찾아보세요.';
+  cards.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label','뒤집힌 카드');
+    b.onclick = () => flip(b, c);
+    board.append(b);
+  });
+}
+function set(b, c){
+  b.textContent = c;
+  b.classList.toggle('open', !!c);
+  b.setAttribute('aria-label', c || '뒤집힌 카드');
+}
+function flip(b, c){
+  if (lock || b.textContent) return;
+  set(b, c);
+  if (!first) { first = b; return; }
+  tries++;
+  if (first.textContent === c) {
+    first = null;
+    found++;
+    status.textContent = found === 8 ? `완료! ${tries}번 만에 모두 찾았어요.` : `${found}쌍 찾음 · 시도 ${tries}번`;
+  } else {
+    lock = true;
+    const a = first;
+    first = null;
+    status.textContent = `${found}쌍 찾음 · 시도 ${tries}번`;
+    timer = setTimeout(() => { set(a,''); set(b,''); lock = false; }, 700);
+  }
+}
+document.getElementById('restart').onclick = start;
+start();
+</script>
+</body>
+</html>
